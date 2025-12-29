@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tests et Fiches d'auto-observation</title>
+  
+  <!-- PWA Meta tags -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#764ba2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Psychelogis">
+  
+  <style>
+    :root{
+      --bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --card: rgba(255,255,255,0.95);
+      --radius:16px;
+      --shadow: 0 10px 40px rgba(0,0,0,0.15);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1f2937;
+    }
+   
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:#667eea;background:var(--bg);}
+   
+    .wrap{
+      min-height:100vh;
+      padding:12px 20px 20px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+   
+    .container{
+      width:100%;
+      max-width:1400px;
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:40px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(10px);
+    }
+   
+    h1{
+      margin:0 0 8px 0;
+      font-size:32px;
+      font-weight:700;
+      text-align:center;
+      background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+   
+    .subtitle{
+      margin:0 0 40px 0;
+      color: #6b7280;
+      text-align:center;
+      font-size:16px;
+      font-weight:400;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(340px, 1fr));
+      gap:24px;
+      margin-bottom:24px;
+    }
+   
+    .category-card{
+      background:#fff;
+      padding:24px;
+      border-radius:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      border:1px solid rgba(0,0,0,0.05);
+      transition:all 0.3s ease;
+    }
+
+    .category-card:hover{
+      transform:translateY(-2px);
+      box-shadow:0 8px 20px rgba(0,0,0,0.12);
+    }
+   
+    .category-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin:0 0 16px 0;
+      font-size:18px;
+      font-weight:600;
+      padding-bottom:12px;
+      border-bottom:2px solid;
+    }
+   
+    .emoji{font-size:24px}
+
+    .cat-fiches .category-title{color:#3b82f6;border-color:#dbeafe}
+    .cat-regulation .category-title{color:#a855f7;border-color:#f3e8ff}
+    .cat-cognitions .category-title{color:#10b981;border-color:#d1fae5}
+    .cat-depression .category-title{color:#6366f1;border-color:#e0e7ff}
+    .cat-anxieux .category-title{color:#f59e0b;border-color:#fef3c7}
+    .cat-couple .category-title{color:#f43f5e;border-color:#fecdd3}
+    .cat-travail .category-title{color:#06b6d4;border-color:#cffafe}
+    .cat-psychoeducation .category-title{color:#8b5cf6;border-color:#ede9fe}
+
+    .pills{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      padding:8px 14px;
+      border-radius:20px;
+      border:none;
+      cursor:pointer;
+      font-weight:500;
+      font-size:13px;
+      transition:all .2s ease;
+      text-decoration:none;
+      color:#fff;
+      white-space:nowrap;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+   
+    .pill:hover{
+      transform:translateY(-1px);
+      box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .pill:active{
+      transform:scale(0.98);
+      transition-duration: 0.1s;
+    }
+
+    /* Variations de bleu pour fiches */
+    .cat-fiches .pill:nth-child(1){background:linear-gradient(135deg, #93c5fd, #60a5fa)}
+    .cat-fiches .pill:nth-child(2){background:linear-gradient(135deg, #7dd3fc, #38bdf8)}
+    .cat-fiches .pill:nth-child(3){background:linear-gradient(135deg, #60a5fa, #3b82f6)}
+    .cat-fiches .pill:nth-child(4){background:linear-gradient(135deg, #38bdf8, #0ea5e9)}
+    .cat-fiches .pill:nth-child(5){background:linear-gradient(135deg, #3b82f6, #2563eb)}
+    .cat-fiches .pill:nth-child(6){background:linear-gradient(135deg, #0ea5e9, #0284c7)}
+    .cat-fiches .pill:nth-child(7){background:linear-gradient(135deg, #2563eb, #1d4ed8)}
+    .cat-fiches .pill:nth-child(8){background:linear-gradient(135deg, #0284c7, #0369a1)}
+    .cat-fiches .pill:nth-child(9){background:linear-gradient(135deg, #1d4ed8, #1e40af)}
+    .cat-fiches .pill:nth-child(10){background:linear-gradient(135deg, #1e40af, #1e3a8a)}
+    .cat-fiches .pill:nth-child(11){background:linear-gradient(135deg, #0369a1, #075985)}
+    .cat-fiches .pill:nth-child(12){background:linear-gradient(135deg, #1e3a8a, #1e3a8a)}
+    .cat-fiches .pill:nth-child(13){background:linear-gradient(135deg, #075985, #0c4a6e)}
+
+    /* Variations de violet pour régulation */
+    .cat-regulation .pill:nth-child(1){background:linear-gradient(135deg, #c084fc, #a855f7)}
+    .cat-regulation .pill:nth-child(2){background:linear-gradient(135deg, #a855f7, #9333ea)}
+    .cat-regulation .pill:nth-child(3){background:linear-gradient(135deg, #9333ea, #7e22ce)}
+    .cat-regulation .pill:nth-child(4){background:linear-gradient(135deg, #7e22ce, #6b21a8)}
+    .cat-regulation .pill:nth-child(5){background:linear-gradient(135deg, #6b21a8, #581c87)}
+    .cat-regulation .pill:nth-child(6){background:linear-gradient(135deg, #581c87, #4c1d95)}
+    .cat-regulation .pill:nth-child(7){background:linear-gradient(135deg, #4c1d95, #3b0764)}
+    .cat-regulation .pill:nth-child(8){background:linear-gradient(135deg, #3b0764, #2e1065)}
+    .cat-regulation .pill:nth-child(9){background:linear-gradient(135deg, #2e1065, #1e0a4d)}
+
+    /* Variations de vert pour cognitions */
+    .cat-cognitions .pill:nth-child(1){background:linear-gradient(135deg, #34d399, #10b981)}
+    .cat-cognitions .pill:nth-child(2){background:linear-gradient(135deg, #10b981, #059669)}
+    .cat-cognitions .pill:nth-child(3){background:linear-gradient(135deg, #059669, #047857)}
+    .cat-cognitions .pill:nth-child(4){background:linear-gradient(135deg, #047857, #065f46)}
+
+    /* Variations d'indigo pour dépression */
+    .cat-depression .pill:nth-child(1){background:linear-gradient(135deg, #a5b4fc, #818cf8)}
+    .cat-depression .pill:nth-child(2){background:linear-gradient(135deg, #818cf8, #6366f1)}
+    .cat-depression .pill:nth-child(3){background:linear-gradient(135deg, #6366f1, #4f46e5)}
+    .cat-depression .pill:nth-child(4){background:linear-gradient(135deg, #4f46e5, #4338ca)}
+
+    /* Variations d'ambre/orange pour anxieux */
+    .cat-anxieux .pill:nth-child(1){background:linear-gradient(135deg, #fbbf24, #f59e0b)}
+    .cat-anxieux .pill:nth-child(2){background:linear-gradient(135deg, #f59e0b, #d97706)}
+    .cat-anxieux .pill:nth-child(3){background:linear-gradient(135deg, #d97706, #b45309)}
+    .cat-anxieux .pill:nth-child(4){background:linear-gradient(135deg, #b45309, #92400e)}
+    .cat-anxieux .pill:nth-child(5){background:linear-gradient(135deg, #92400e, #78350f)}
+    .cat-anxieux .pill:nth-child(6){background:linear-gradient(135deg, #78350f, #451a03)}
+    .cat-anxieux .pill:nth-child(7){background:linear-gradient(135deg, #ea580c, #c2410c)}
+    .cat-anxieux .pill:nth-child(8){background:linear-gradient(135deg, #c2410c, #9a3412)}
+
+    /* Variations de rose pour couple */
+    .cat-couple .pill:nth-child(1){background:linear-gradient(135deg, #fb7185, #f43f5e)}
+    .cat-couple .pill:nth-child(2){background:linear-gradient(135deg, #f43f5e, #e11d48)}
+    .cat-couple .pill:nth-child(3){background:linear-gradient(135deg, #e11d48, #be123c)}
+    .cat-couple .pill:nth-child(4){background:linear-gradient(135deg, #be123c, #9f1239)}
+
+    /* Variations de cyan/turquoise pour travail */
+    .cat-travail .pill:nth-child(1){background:linear-gradient(135deg, #22d3ee, #06b6d4)}
+    .cat-travail .pill:nth-child(2){background:linear-gradient(135deg, #06b6d4, #0891b2)}
+    .cat-travail .pill:nth-child(3){background:linear-gradient(135deg, #0891b2, #0e7490)}
+
+    /* Variations de violet pour psychoéducation */
+    .cat-psychoeducation .pill:nth-child(1){background:linear-gradient(135deg, #c4b5fd, #a78bfa)}
+    .cat-psychoeducation .pill:nth-child(2){background:linear-gradient(135deg, #a78bfa, #8b5cf6)}
+    .cat-psychoeducation .pill:nth-child(3){background:linear-gradient(135deg, #8b5cf6, #7c3aed)}
+
+    .notice{
+      background:linear-gradient(135deg, #fef3c7, #fde68a);
+      border:1px solid #f59e0b;
+      border-radius:12px;
+      padding:16px;
+      margin-top:24px;
+      font-size:14px;
+      color:#92400e;
+      text-align:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+
+    .notice strong{font-weight:600}
+   
+    footer{
+      margin-top:20px;
+      color:#9ca3af;
+      font-size:13px;
+      text-align:center;
+      font-weight:400;
+    }
+
+    @media(max-width:1024px){
+      .grid{
+        grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+        gap:20px;
+      }
+      .container{padding:30px}
+      h1{font-size:28px}
+    }
+
+    @media(max-width:768px){
+      .wrap{padding:12px;align-items:flex-start}
+      .container{padding:24px}
+      h1{font-size:24px;margin-bottom:6px}
+      .subtitle{font-size:14px;margin-bottom:28px}
+      .grid{
+        grid-template-columns:1fr;
+        gap:16px;
+      }
+      .category-card{padding:20px}
+      .category-title{font-size:17px;margin-bottom:14px}
+      .pills{gap:6px}
+      .pill{padding:7px 12px;font-size:12px}
+      .notice{padding:12px;font-size:13px}
+    }
+
+    @media(max-width:480px){
+      .wrap{padding:8px}
+      .container{padding:16px}
+      h1{font-size:22px}
+      .subtitle{font-size:13px;margin-bottom:24px}
+      .category-card{padding:16px}
+      .category-title{font-size:16px}
+      .emoji{font-size:20px}
+      .pills{gap:6px}
+      .pill{padding:6px 10px;font-size:12px}
+      .notice{padding:10px;font-size:12px;flex-direction:column}
+      footer{font-size:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="container">
+      <h1>Tests et Fiches d'auto-observation</h1>
+      <p class="subtitle">Ressources psychologiques</p>
+
+      <div class="grid">
+        <!-- Fiches d'auto-observation -->
+        <div class="category-card cat-fiches">
+          <div class="category-title">
+            <span class="emoji">🧾</span>
+            <span>Fiches d'auto-observation</span>
+          </div>
+          <div class="pills">
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/journal-emotions-adulte" target="_blank" rel="noopener">Journal Émotions Adulte</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/emotions" target="_blank" rel="noopener">Émotions enfants</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/agenda-de-lhumeur" target="_blank" rel="noopener">Agenda de l'humeur</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/agenda-activites" target="_blank" rel="noopener">Agenda activités</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/fiche-souci" target="_blank" rel="noopener">Fiche souci</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/arbre-des-inqui%C3%A9tudes" target="_blank" rel="noopener">Arbre des inquiétudes</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/balance-decisionnelle" target="_blank" rel="noopener">Balance décisionnelle</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/priorisation" target="_blank" rel="noopener">Priorisation</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/perfectionnisme-restructuration-cognitive" target="_blank" rel="noopener">Perfectionnisme restructuration cognitive</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/resolution-des-problemes" target="_blank" rel="noopener">Résolution des problèmes</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/trouble-panique-auto-observation" target="_blank" rel="noopener">Trouble panique</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/journal-de-gratitude" target="_blank" rel="noopener">Journal de gratitude</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/colonnes-de-beck" target="_blank" rel="noopener">Colonnes de Beck</a>
+          </div>
+        </div>
+
+        <!-- Régulation émotionnelle -->
+        <div class="category-card cat-regulation">
+          <div class="category-title">
+            <span class="emoji">💧</span>
+            <span>Régulation émotionnelle</span>
+          </div>
+          <div class="pills">
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/estime-de-soi" target="_blank" rel="noopener">Estime de soi</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/echelle-de-la-colere" target="_blank" rel="noopener">Échelle de la colère</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/echelle-de-limpulsivite" target="_blank" rel="noopener">Échelle de l'impulsivité</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/alexithymie" target="_blank" rel="noopener">Alexithymie</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/ders" target="_blank" rel="noopener">DERS</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/strategies-de-coping" target="_blank" rel="noopener">Stratégies de coping</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/affirmation-de-soi" target="_blank" rel="noopener">Affirmation de soi</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/questionnaire-affirmation-de-soi" target="_blank" rel="noopener">Test affirmation de soi</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/echelle-de-rathus" target="_blank" rel="noopener">Échelle de Rathus</a>
+          </div>
+        </div>
+
+        <!-- Cognitions -->
+        <div class="category-card cat-cognitions">
+          <div class="category-title">
+            <span class="emoji">🧠</span>
+            <span>Cognitions</span>
+          </div>
+          <div class="pills">
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/croyances-dysfonctionnelles" target="_blank" rel="noopener">Croyances dysfonctionnelles</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/schemas-de-young" target="_blank" rel="noopener">Schémas de Young</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/perfectionnisme" target="_blank" rel="noopener">Perfectionnisme</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/echelles-des-valeurs" target="_blank" rel="noopener">Échelles des valeurs</a>
+          </div>
+        </div>
+
+        <!-- Dépression -->
+        <div class="category-card cat-depression">
+          <div class="category-title">
+            <span class="emoji">🌧️</span>
+            <span>Dépression</span>
+          </div>
+          <div class="pills">
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/bdi" target="_blank" rel="noopener">BDI</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/echelle-de-lactivation-comportementale" target="_blank" rel="noopener">Échelle de l'activation comportementale</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/agenda-de-lhumeur" target="_blank" rel="noopener">Agenda de l'humeur</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/agenda-activites" target="_blank" rel="noopener">Agenda activités</a>
+          </div>
+        </div>
+
+        <!-- Troubles anxieux -->
+        <div class="category-card cat-anxieux">
+          <div class="category-title">
+            <span class="emoji">🌪️</span>
+            <span>Troubles anxieux</span>
+          </div>
+          <div class="pills">
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/anxiete-sociale" target="_blank" rel="noopener">Anxiété sociale</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/tag" target="_blank" rel="noopener">Anxiété</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/anxiete-enfant-ado" target="_blank" rel="noopener">Anxiété Enfant / Ado</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/tspt" target="_blank" rel="noopener">TSPT</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/dissociation" target="_blank" rel="noopener">Dissociation</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/refus-scolaire-anxieux" target="_blank" rel="noopener">Refus scolaire anxieux</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/emetophobie" target="_blank" rel="noopener">Émetophobie</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/toc" target="_blank" rel="noopener">TOC</a>
+          </div>
+        </div>
+
+        <!-- Couple et relations -->
+        <div class="category-card cat-couple">
+          <div class="category-title">
+            <span class="emoji">💞</span>
+            <span>Couple et relations</span>
+          </div>
+          <div class="pills">
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/attachement" target="_blank" rel="noopener">Attachement</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/communication-couple" target="_blank" rel="noopener">Communication couple</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/ajustement-dyadique" target="_blank" rel="noopener">Ajustement dyadique</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/croyances-couple" target="_blank" rel="noopener">Croyances couple</a>
+          </div>
+        </div>
+
+        <!-- Travail / Stress professionnel -->
+        <div class="category-card cat-travail">
+          <div class="category-title">
+            <span class="emoji">💼</span>
+            <span>Travail / Stress professionnel</span>
+          </div>
+          <div class="pills">
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/burnout" target="_blank" rel="noopener">Burnout</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/workaholisme" target="_blank" rel="noopener">Workaholisme</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/valeurs-professionnelles" target="_blank" rel="noopener">Valeurs professionnelles</a>
+          </div>
+        </div>
+
+        <!-- Fiches psychoéducatives -->
+        <div class="category-card cat-psychoeducation">
+          <div class="category-title">
+            <span class="emoji">📚</span>
+            <span>Fiches psychoéducatives</span>
+          </div>
+          <div class="pills">
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/spirale-panique" target="_blank" rel="noopener">Trouble panique</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/techniques-ancrage" target="_blank" rel="noopener">Techniques d'ancrage</a>
+            <a class="pill" href="https://www.psychelogis.com/th%C3%A9rapie/tests-et-fiches-dauto-observation/toc" target="_blank" rel="noopener">TOC</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice">
+        <span>💡</span>
+        <span><strong>Astuce :</strong> Cliquez directement sur un bouton pour accéder au test correspondant.</span>
+      </div>
+
+      <footer>
+        Psychelogis — Ressources psychologiques
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Enregistrement du service worker pour PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js')
+          .then(function(registration) {
+            console.log('SW enregistré avec succès: ', registration.scope);
+          }, function(err) {
+            console.log('Échec de l\'enregistrement du SW: ', err);
+          });
+      });
+    }
+
+    // Gestion de l'installation PWA
+    let deferredPrompt;
+    const addBtn = document.querySelector('.add-button');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      // Empêche l'affichage automatique du mini-infobar
+      e.preventDefault();
+      // Stocke l'événement pour pouvoir le déclencher plus tard
+      deferredPrompt = e;
+      // Mise à jour de l'UI pour notifier l'utilisateur qu'il peut ajouter à l'écran d'accueil
+      console.log('PWA peut être installée');
+    });
+  </script>
+</body>
+</html>
